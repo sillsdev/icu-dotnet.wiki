@@ -1,1 +1,1 @@
-Welcome to the icu-dotnet wiki!
+* [[Minimal Builds of Icu4C]]
