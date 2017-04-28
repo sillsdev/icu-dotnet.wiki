@@ -7,6 +7,10 @@ Example describes what I did to make MinimumStaticallyLinked58. Change 58 to wha
 3. Check it out and make your branch (e.g., MinimumStaticallyLinked58)
 4. Open solution...I used source/allinone/allinone.sln. (Had to tell VS2017 not to update projects or change tools version.)
 5. Modify icu/source/common/unicode/uconfig.h: change the line 
-> #define UCONFIG_ONLY_COLLATION 0
+'''C#
+ #define UCONFIG_ONLY_COLLATION 0
+```
 to
->#define UCONFIG_ONLY_COLLATION 1
+```C#
+#define UCONFIG_ONLY_COLLATION 1
+```
