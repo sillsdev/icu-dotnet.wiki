@@ -33,5 +33,9 @@ Todo: figure out what to do instead.
 Todo: that has various errors in ICU58, some possibly to do with the missing data.
 Another group seem to be because  UCONFIG_ONLY_HTML_CONVERSION is #defined without a value; I changed it to 1. That actually fixed more than I expected, leaving only three errors. Don't know why any of these should be there if the tagged release58-1 build was working.
 
-9. Something additional is presumably needed to turn some part of the build's output into a nuget package and publish it.
+9. Do something to validate the results. Todo: what?? How to run unit tests for this project? Do we expect all to pass or only some with our limited data set? Any other testing that should be done?
+
+10. Something additional is presumably needed to turn some part of the build's output into a nuget package and publish it.
 Todo: figure out what.
+
+11. Edit the ReadMe.md at the project root to list the new long-running branch. Todo: in what branch should it be edited to actually show up on the web page?
