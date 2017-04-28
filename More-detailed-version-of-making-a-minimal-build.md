@@ -14,3 +14,24 @@ to
 ```C#
 #define UCONFIG_ONLY_COLLATION 1
 ```
+Also make sure that UCONFIG_NO_LEGACY_CONVERSION is defined to be 1. As of ICU58, this is automatic if UCONFIG_ONLY_COLLATION is defined.
+
+6. Modify icu/source/i18n/sharedpluralrules.h: change the destructor of SharedPluralRules to
+```C#
+virtual ~SharedPluralRules() { delete ptr; }
+```
+Review: this generates a warning in the current version of the code/VS2017: 
+Warning	C4150	deletion of pointer to incomplete type 'icu_58::PluralRules'; no destructor called	
+
+7. Customize ICU's data. This is the main step that really minimizes the size. The original instructions say to use the tool at http://apps.icu-project.org/datacustom/index.html to generate a data file (deselect everything except Collators/coll/ucadata.icu), get the resulting data file and extract it to icu/source/data/in. This isn't possible any more because the tool at that URL is not being maintained after version 5.7.
+
+Todo: figure out what to do instead.
+
+8. Build ICU VS solution in *icu/source/allinone/allinone.sln*.
+    - Choose Configuration **Release** and Target Platform **Win32**.  There will be errors about "tstfiles.mk not found" that can be ignored.
+
+Todo: that has various errors in ICU58, some possibly to do with the missing data.
+Another group seem to be because  UCONFIG_ONLY_HTML_CONVERSION is #defined without a value; I changed it to 1. That actually fixed more than I expected, leaving only three errors. Don't know why any of these should be there if the tagged release58-1 build was working.
+
+9. Something additional is presumably needed to turn some part of the build's output into a nuget package and publish it.
+Todo: figure out what.
