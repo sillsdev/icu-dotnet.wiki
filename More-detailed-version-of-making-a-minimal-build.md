@@ -48,7 +48,13 @@ We still need to get that data down a lot!
 
 7. Customize ICU's data. This is the main step that really minimizes the size. The original instructions say to use the tool at http://apps.icu-project.org/datacustom/index.html to generate a data file (deselect everything except Collators/coll/ucadata.icu), get the resulting data file and extract it to icu/source/data/in. This isn't possible any more because the tool at that URL is not being maintained after version 5.7.
 
-Todo: figure out what to do instead.
+Todo: figure out what to do instead. The old instructions say to use the tool at [Customize](http://apps.icu-project.org/datacustom/index.html) and deselect everything optional except Collators/ucadata.icu. The version 57 tool estimates this will produce a data file size of 760K, which is actually an improvement over version 54. How else can we achieve this?
+Note that the make process for this file (in source/data/makedata.mak, the interesting bit starts around line 167. If source/data/in/icu58_.pkg exists, it builds from that; this is the output we should have generated from the customization tool. Failing that it looks for a series of source/data/ucm*.mk files, and includes whatever is present.
+..1 sets UCM_SOURCE to ibm-37_P100-1995.ucm ibm-1047_P100-1995.ucm. Comments strongly recommend always including these.
+..1 Looks for source/data/mappings/ucmcore.mk. If found and included, this sets UCM_SOURCE_CORE to a list of converters we want to exclude. Then main makefile appends this to UCM_SOURCE.
+..1 Looks for ucmfiles.mk.  This defines UCM_SOURCE_FILES to an even longer list (of converters we don't want).
+..1 Looks for 
+  
 
 8. Build ICU VS solution in *icu/source/allinone/allinone.sln*.
     - Choose Configuration **Release** and Target Platform **Win32**.  There will be errors about "tstfiles.mk not found" that can be ignored.
