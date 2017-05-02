@@ -6,8 +6,8 @@ Example describes what I did to make MinimumStaticallyLinked58. Change 58 to wha
 2. Find the tag for the ICU version you want to base on, e.g., release58-1.
 3. Check it out and make your branch (e.g., MinimumStaticallyLinked58)
 4. Open solution...I used source/allinone/allinone.sln. (Had to tell VS2017 not to update projects or change tools version.)
-  i Since I had problems later, I tried a build at this point. Build all on the solution eventually succeeded. It added 3910 new files to git!
-  i Added .gitignore with the following rules:
+  1. Since I had problems later, I tried a build at this point. Build all on the solution eventually succeeded. It added 3910 new files to git!
+  1. Added .gitignore with the following rules:
 ```
 *.user
 // git artifacts
@@ -50,10 +50,10 @@ We still need to get that data down a lot!
 
 Todo: figure out what to do instead. The old instructions say to use the tool at [Customize](http://apps.icu-project.org/datacustom/index.html) and deselect everything optional except Collators/ucadata.icu. The version 57 tool estimates this will produce a data file size of 760K, which is actually an improvement over version 54. How else can we achieve this?
 Note that the make process for this file (in source/data/makedata.mak, the interesting bit starts around line 167. If source/data/in/icu58_.pkg exists, it builds from that; this is the output we should have generated from the customization tool. Failing that it looks for a series of source/data/ucm*.mk files, and includes whatever is present.
-  1 sets UCM_SOURCE to ibm-37_P100-1995.ucm ibm-1047_P100-1995.ucm. Comments strongly recommend always including these.
-  1 Looks for source/data/mappings/ucmcore.mk. If found and included, this sets UCM_SOURCE_CORE to a list of converters we want to exclude. Then main makefile appends this to UCM_SOURCE.
-  1 Looks for ucmfiles.mk.  This defines UCM_SOURCE_FILES to an even longer list (of converters we don't want).
-  1 Looks for 
+  1. sets UCM_SOURCE to ibm-37_P100-1995.ucm ibm-1047_P100-1995.ucm. Comments strongly recommend always including these.
+  1. Looks for source/data/mappings/ucmcore.mk. If found and included, this sets UCM_SOURCE_CORE to a list of converters we want to exclude. Then main makefile appends this to UCM_SOURCE.
+  1. Looks for ucmfiles.mk.  This defines UCM_SOURCE_FILES to an even longer list (of converters we don't want).
+  1. Looks for 
   
 
 8. Build ICU VS solution in *icu/source/allinone/allinone.sln*.
