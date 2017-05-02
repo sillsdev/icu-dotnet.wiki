@@ -58,8 +58,8 @@ Note that the make process for this file (in source/data/makedata.mak, the inter
   1. Based on this, I made a ucmlocal.mk which sets UCM_SOURCE to the two original files.
   1. They also recommend deleting ucmebcdic if not building ebcdic converters. But we do have a couple, and I don't want to mess with original source files more than I must. Keeping for now.
   1. Next it looks for source/data/brkiter/brkfiles.mk and brklocal.mk. Simlilarly, brkfiles.mk describes how to make a brklocal.mk which overrides this and includes no break iterators. I did this.
-  1. Next it looks for source/data/locales/resfiles.mk and reslocal.mk. The files here appear to correspond to the Collators options in the customizer. So we want just ucadata.icu. Can't find anything corresponding to that in resfiles.mk. It may relate to the root.res file which makedata.mak includes if GENRB_SOURCE is defined. To make sure it is defined I set it to just en.txt.
-  1. Next it looks for source/data/curr/resfiles.mk and reslocal.mk. This corresponds to a large block of the miscellaneous data. Made a local which omits it.
+  1. Next it looks for source/data/locales/resfiles.mk and reslocal.mk. The files here appear to correspond to the Formatting, Display Names and Other Localized Data options in the customizer. Removed all using reslocal.mk.
+  1. Next it looks for source/data/curr/resfiles.mk and reslocal.mk. This corresponds to a large block of the miscellaneous data (currencies, I think). Made a local which omits it.
   1. Next, source/data/lang/resfiles.mk and reslocal.mk. These are the lang resources in miscellaneous. Made a local to suppress them.
   1. Next, source/data/region/resfiles.mk and reslocal.mk. These are the region resources in miscellaneous. Similar.
   1. Next, source/data/zone/resfiles.mk and reslocal.mk. These are the zone resources in miscellaneous. Similar.
