@@ -6,9 +6,10 @@ Example describes what I did to make MinimumStaticallyLinked58. Change 58 to wha
 2. Find the tag for the ICU version you want to base on, e.g., release58-1.
 3. Check it out and make your branch (e.g., MinimumStaticallyLinked58)
 4. Open solution...I used source/allinone/allinone.sln. (Had to tell VS2017 not to update projects or change tools version.)
-4a. Since I had problems later, I tried a build at this point. Build all on the solution eventually succeeded. It added 3910 new files to git!
-4b. Added .gitignore with the following rules:
->*.user
+..i Since I had problems later, I tried a build at this point. Build all on the solution eventually succeeded. It added 3910 new files to git!
+..i Added .gitignore with the following rules:
+```
+*.user
 // git artifacts
 *.orig
 // visual studio local artifacts
@@ -25,7 +26,7 @@ source/extra/uconv/pkgdatain.txt
 source/extra/uconv/resources/fr.res
 source/extra/uconv/resources/root.res
 source/stubdata/stubdatabuilt.txt
-
+```
 5. Modify icu/source/common/unicode/uconfig.h: change the line 
 ```C#
  #define UCONFIG_ONLY_COLLATION 0
