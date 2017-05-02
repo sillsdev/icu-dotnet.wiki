@@ -35,14 +35,16 @@ to
 ```C#
 #define UCONFIG_ONLY_COLLATION 1
 ```
-Also make sure that UCONFIG_NO_LEGACY_CONVERSION is defined to be 1. As of ICU58, this is automatic if UCONFIG_ONLY_COLLATION is defined.
+Simliarly make sure that UCONFIG_NO_LEGACY_CONVERSION is defined to be 1.
 
 6. Modify icu/source/i18n/sharedpluralrules.h: change the destructor of SharedPluralRules to
 ```C#
-virtual ~> SharedPluralRules() { delete ptr; }
+virtual ~SharedPluralRules() { delete ptr; }
 ```
-Review: this generates a warning in the current version of the code/VS2017: 
-Warning	C4150	deletion of pointer to incomplete type 'icu_58::PluralRules'; no destructor called	
+
+At this point, building produces icudt58.dll 24.9M; compare to ICU54.net shippped with libpalaso, 938kb.
+(icuin58.dll is 486kb, compare to icuin54.dll 527kb; icuuc58.dll 986kb, compare to icuuc54.dll 1.05mb).
+We still need to get that data down a lot!	
 
 7. Customize ICU's data. This is the main step that really minimizes the size. The original instructions say to use the tool at http://apps.icu-project.org/datacustom/index.html to generate a data file (deselect everything except Collators/coll/ucadata.icu), get the resulting data file and extract it to icu/source/data/in. This isn't possible any more because the tool at that URL is not being maintained after version 5.7.
 
