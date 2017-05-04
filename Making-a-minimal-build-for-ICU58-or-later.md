@@ -71,7 +71,13 @@ Probably the various *local.mk files I added in the MinimumStaticallyLinked58 br
 
 Next, remove the icuXX54 dlls, run an x64 build of icu4c's makedata project, and copy the corresponding three icuXX58 dlls from the bin64 directory to icu-dotnet's output\Debug\x64. Run the tests again. They should now be using your DLLs...hopefully, they work at least as well as the old ones! You can again save the failed test output and use a diff tool to see any changes.
 
-10. Something additional is presumably needed to turn some part of the build's output into a nuget package and publish it.
-Todo: figure out what.
+10. There's a series of commits common to the Minimum branches that should be cherry-picked or something equivalent done. 
+  - If you don't already have a satisfactory .gitignore and readme, you can cherry-pick a commit like I90d97635b866c16f420a4bbb687ba2773617aa64 ("Add readme and .gitignore file").
+  - Make the build statically-linked (as explained in the ReadMe). c0d66dc38a5276f2c0c62a59745d38082e9de605 ("Make a staticallly-linked build") is typical, but you probably don't want to cherry-pick as conflicts in the project files are likely to be horrific. Instead, do a global search-and-replace of <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+ with <RuntimeLibrary>MultiThreaded</RuntimeLibrary>. Check results in git and build and you should be good.
+  - Add nuget packaging. Cherry-pick a build like I277ad9c5c1483dbf8ee873625fb246298c399343 ("Add nuget packaging"), then fix the version number where icu4c.proj has <icu_ver Condition="'$(icu_ver)' == ''">58</icu_ver>.
+  - Add a file to cause Jenkins to actually make the nuget packages. Cherry-pick a build like  Ic15182b882eafc236148518a270a7892c12d81fb ("Add Jenkinsfile").
 
-11. Edit the ReadMe.md at the project root to list the new long-running branch. Todo: in what branch should it be edited to actually show up on the web page?
+11. It is a manual step to actually publish the nuget package that Jenkins will make. Contact Eberhard if he doesn't update this to say how to do it.
+
+12. If necessary edit the ReadMe.md at the project root to list the new long-running branch. More recently we've been describing them generically so may not be needed. FieldWorks is currently the default branch so that's the version of the ReadMe that actually shows up on the web page.
