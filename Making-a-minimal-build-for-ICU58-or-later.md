@@ -35,7 +35,7 @@ to
 ```C#
 #define UCONFIG_ONLY_COLLATION 1
 ```
-Simliarly make sure that UCONFIG_NO_LEGACY_CONVERSION is defined to be 1.
+Similarly make sure that UCONFIG_NO_LEGACY_CONVERSION is defined to be 1.
 
 6. Modify icu/source/i18n/sharedpluralrules.h: change the destructor of SharedPluralRules to
 ```C#
