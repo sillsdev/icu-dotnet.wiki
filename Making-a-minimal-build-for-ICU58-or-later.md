@@ -76,7 +76,7 @@ Next, remove the icuXX54 dlls, run an x64 build of icu4c's makedata project, and
   - Make the build statically-linked (as explained in the ReadMe). c0d66dc38a5276f2c0c62a59745d38082e9de605 ("Make a staticallly-linked build") is typical, but you probably don't want to cherry-pick as conflicts in the project files are likely to be horrific. Instead, do a global search-and-replace of <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
  with <RuntimeLibrary>MultiThreaded</RuntimeLibrary>. Check results in git and build and you should be good.
   - Add nuget packaging. Cherry-pick a build like I277ad9c5c1483dbf8ee873625fb246298c399343 ("Add nuget packaging"), then fix the version number where icu4c.proj has <icu_ver Condition="'$(icu_ver)' == ''">58</icu_ver>.
-  - Add a file to cause Jenkins to actually make the nuget packages. Cherry-pick a build like  Ic15182b882eafc236148518a270a7892c12d81fb ("Add Jenkinsfile").
+  - Add a file to cause Jenkins to actually make the nuget packages. Cherry-pick a build like  Ic15182b882eafc236148518a270a7892c12d81fb ("Add Jenkinsfile"). You might have to adjust the msbuild version number (e.g. `msbuild14` instead of `msbuild12`).
 
 11. It is a manual step to actually publish the nuget package that Jenkins will make. Contact Eberhard if he doesn't update this to say how to do it.
 
