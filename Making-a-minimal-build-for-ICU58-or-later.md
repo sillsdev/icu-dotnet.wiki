@@ -46,7 +46,7 @@ At this point, building produces icudt58.dll 24.9M; compare to ICU54.net shipppe
 (icuin58.dll is 486kb, compare to icuin54.dll 527kb; icuuc58.dll 986kb, compare to icuuc54.dll 1.05mb).
 We still need to get that data down a lot!
 
-Also at this point one test DLL fails to build. This doesn't matter.	
+At this point I found that one test DLL fails to build. This doesn't matter, except that it will prevent the Nuget package build from completing. If you experience this just open the allinone solution properties, choose configuration Properties/Configuration, select All Configurations and All Platforms in the combo boxes at the top, and remove the check box telling it to build the problem test project. (Note: you'll need to do something different if the failure isn't a TEST project.)	
 
 7. Customize ICU's data. This is the main step that really minimizes the size. The original instructions say to use the tool at http://apps.icu-project.org/datacustom/index.html to generate a data file (deselect everything except Collators/coll/ucadata.icu), get the resulting data file and extract it to icu/source/data/in. This isn't possible any more because the tool at that URL is not being maintained after version 5.7.
 
